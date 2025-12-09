@@ -1,0 +1,35 @@
+{% assign pageNumber = request.params['page'] | default:1 %}
+
+{% fetchxml courses %}
+<fetch mapping='logical' page="{{ pageNumber }}" count="10">
+  <entity name='cr770_course'>
+    <attribute name='cr770_courseid'></attribute>
+    <attribute name='cr770_coursename'></attribute>
+    <attribute name='cr770_description'></attribute>
+    <order attribute='cr770_coursename'></order>
+    <filter type='and'>
+      <condition attribute='cr770_coursename' operator='like' value='%{{params.search}}%'></condition>
+    </filter>
+  </entity>
+</fetch>
+{% endfetchxml %}
+
+  {% for course in courses.results.entities %}
+    {% if forloop.last and courses.results.more_records %}
+      <dt>{{course.cr770_coursename}}</dt>
+      <dd 
+        hx-get="/search-courses-infinite/?page={{ pageNumber | integer | plus: 1}}&search={{params.search}}"
+        hx-trigger="revealed"
+        hx-swap="afterend"
+        hx-indicator="#htmx_scroll_indicator"
+        >{{course.cr770_description}}</dd> 
+    {% else %}
+      <dt>{{course.cr770_coursename}}</dt>
+      <dd>{{course.cr770_description}}</dd> 
+    {% endif %}
+  {% endfor %}
+
+  {% if courses.results.entities.size == 0 and pageNumber == 1 %}
+    <dt>No results found</dt>
+  {% endif %}
+  

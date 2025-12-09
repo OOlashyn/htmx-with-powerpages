@@ -1,0 +1,22 @@
+{% fetchxml courses %}
+<fetch mapping='logical'>
+  <entity name='cr770_course'>
+    <attribute name='cr770_courseid'></attribute>
+    <attribute name='cr770_coursename'></attribute>
+    <attribute name='cr770_description'></attribute>
+    <order attribute='cr770_coursename'></order>
+    <filter type='and'>
+      <condition attribute='cr770_coursename' operator='like' value='%{{params.search}}%'></condition>
+    </filter>
+  </entity>
+</fetch>
+{% endfetchxml %}
+
+{% if courses.results.entities.size > 0 %}
+  {% for course in courses.results.entities %}
+  <dt>{{course.cr770_coursename}}</dt>
+  <dd>{{course.cr770_description}}</dd> 
+  {% endfor %}
+{% else %}
+<div>No results found</div>
+{% endif %}

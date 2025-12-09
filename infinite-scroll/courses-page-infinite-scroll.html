@@ -1,0 +1,61 @@
+<style>
+  dl {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 0.5rem 0;
+}
+
+dl > * {
+	background: antiquewhite;
+	padding: 1rem;
+}
+
+dl > :nth-of-type(2n) {
+	background: lavenderblush;
+}
+
+dt {
+	font-weight: 600;
+	font-size: 1.3rem;
+}
+
+dd {
+	margin: 0;
+	padding: 1rem;
+	display: flex;
+	align-items: center;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js" integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz" crossorigin="anonymous"></script>
+
+<div class="container">
+  <h2>Find Available Courses</h2>
+  <div class="htmx-indicator d-flex align-items-center" id="htmx_search_indicator">
+    <div style="width: 100px;">
+       <!-- Animated SVG Preloaders by SVGBackgrounds.com  https://www.svgbackgrounds.com/elements/animated-svg-preloaders/-->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150"><path fill="none" stroke="#FF156D" stroke-width="15" stroke-linecap="round" stroke-dasharray="300 385" stroke-dashoffset="0" d="M275 75c0 31-27 50-50 50-58 0-92-100-150-100-28 0-50 22-50 50s23 50 50 50c58 0 92-100 150-100 24 0 50 19 50 50Z"><animate attributeName="stroke-dashoffset" calcMode="spline" dur="2" values="685;-685" keySplines="0 0 1 1" repeatCount="indefinite"></animate></path></svg>
+    </div>
+    <span style="font-size: 24px;">Searching...</span>
+  </div>
+  <div>
+    <input class="form-control" 
+       type="search"
+       name="search" 
+       placeholder="Begin Typing To Search Courses..."
+       hx-get="/search-courses-infinite"
+       hx-trigger="input changed delay:500ms, keyup[key=='Enter'], load"
+       hx-target="#search-results"
+       hx-indicator="#htmx_search_indicator">
+  </div>
+  <div class="my-4">
+    <dl id="search-results"></dl>
+    <div class="htmx-indicator d-flex align-items-center justify-content-center" id="htmx_scroll_indicator">
+      <div style="width: 100px;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150"><path fill="none" stroke="#FF156D" stroke-width="15" stroke-linecap="round" stroke-dasharray="300 385" stroke-dashoffset="0" d="M275 75c0 31-27 50-50 50-58 0-92-100-150-100-28 0-50 22-50 50s23 50 50 50c58 0 92-100 150-100 24 0 50 19 50 50Z"><animate attributeName="stroke-dashoffset" calcMode="spline" dur="2" values="685;-685" keySplines="0 0 1 1" repeatCount="indefinite"></animate></path></svg>
+      </div>
+      <span style="font-size: 24px;">Loading...</span>
+    </div>
+  </div>
+</div>
+
